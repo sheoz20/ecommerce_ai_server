@@ -61,19 +61,183 @@ app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 
-// Root route
+// Root route - HTML Documentation Page
 app.get('/', (req, res) => {
-  res.json({
-    success: true,
-    message: 'Welcome to E-commerce API',
-    version: '1.0.0',
-    endpoints: {
-      auth: '/api/auth',
-      products: '/api/products',
-      cart: '/api/cart',
-      health: '/api/health',
-    },
-  });
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>E-commerce API Server</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          padding: 20px;
+        }
+        .container {
+          background: rgba(255, 255, 255, 0.95);
+          border-radius: 20px;
+          padding: 40px;
+          max-width: 800px;
+          width: 100%;
+          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+          color: #333;
+          text-align: center;
+          margin-bottom: 10px;
+          font-size: 2.5rem;
+        }
+        .subtitle {
+          text-align: center;
+          color: #666;
+          margin-bottom: 30px;
+        }
+        .status {
+          display: inline-block;
+          background: #4CAF50;
+          color: white;
+          padding: 8px 20px;
+          border-radius: 20px;
+          font-weight: 600;
+          margin-bottom: 30px;
+        }
+        .section {
+          margin-bottom: 30px;
+        }
+        .section h2 {
+          color: #667eea;
+          margin-bottom: 15px;
+          font-size: 1.3rem;
+        }
+        .endpoint {
+          background: #f8f9fa;
+          border-left: 4px solid #667eea;
+          padding: 15px;
+          margin-bottom: 10px;
+          border-radius: 0 8px 8px 0;
+        }
+        .endpoint code {
+          background: #333;
+          color: #fff;
+          padding: 4px 8px;
+          border-radius: 4px;
+          font-family: 'Courier New', monospace;
+        }
+        .endpoint .method {
+          display: inline-block;
+          padding: 4px 12px;
+          border-radius: 4px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          margin-right: 10px;
+        }
+        .method.get { background: #61affe; color: white; }
+        .method.post { background: #49cc90; color: white; }
+        .method.put { background: #fca130; color: white; }
+        .method.delete { background: #f93e3e; color: white; }
+        .footer {
+          text-align: center;
+          margin-top: 30px;
+          padding-top: 20px;
+          border-top: 1px solid #eee;
+          color: #666;
+        }
+        .links {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          margin-top: 20px;
+        }
+        .links a {
+          color: #667eea;
+          text-decoration: none;
+          font-weight: 600;
+        }
+        .links a:hover {
+          text-decoration: underline;
+        }
+      </style>
+    </head>
+    <body>
+      <div class="container">
+        <h1>🚀 E-commerce API Server</h1>
+        <p class="subtitle">Backend API for Fashion Hub E-commerce Application</p>
+        
+        <div style="text-align: center;">
+          <span class="status">✅ Server Running</span>
+        </div>
+
+        <div class="section">
+          <h2>📋 API Endpoints</h2>
+          
+          <div class="endpoint">
+            <span class="method get">GET</span>
+            <code>/api/health</code>
+            <p style="margin-top: 8px; color: #666;">Check server health status</p>
+          </div>
+
+          <div class="endpoint">
+            <span class="method get">GET</span>
+            <code>/api/products</code>
+            <p style="margin-top: 8px; color: #666;">Get all products (optional: ?category=Men)</p>
+          </div>
+
+          <div class="endpoint">
+            <span class="method get">GET</span>
+            <code>/api/products/:id</code>
+            <p style="margin-top: 8px; color: #666;">Get single product by ID</p>
+          </div>
+
+          <div class="endpoint">
+            <span class="method post">POST</span>
+            <code>/api/auth/register</code>
+            <p style="margin-top: 8px; color: #666;">Register new user (name, email, password)</p>
+          </div>
+
+          <div class="endpoint">
+            <span class="method post">POST</span>
+            <code>/api/auth/login</code>
+            <p style="margin-top: 8px; color: #666;">User login (email, password)</p>
+          </div>
+
+          <div class="endpoint">
+            <span class="method get">GET</span>
+            <code>/api/cart</code>
+            <p style="margin-top: 8px; color: #666;">Get user cart (requires JWT token)</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>🔧 Server Info</h2>
+          <p><strong>Version:</strong> 1.0.0</p>
+          <p><strong>Environment:</strong> ${process.env.NODE_ENV || 'development'}</p>
+          <p><strong>Timestamp:</strong> ${new Date().toISOString()}</p>
+        </div>
+
+        <div class="footer">
+          <p>Built with Express.js + MongoDB</p>
+          <div class="links">
+            <a href="http://localhost:3000">🛍️ Open Frontend</a>
+            <a href="/api/health">💓 Health Check</a>
+            <a href="/api/products">📦 Products API</a>
+          </div>
+        </div>
+      </div>
+    </body>
+    </html>
+  `);
 });
 
 // 404 Handler
